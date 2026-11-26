@@ -1,0 +1,32 @@
+---
+import { opportunities } from '../data/opportunities.js';
+import Photo from './Photo.astro';
+const interests = ['Organizar y coordinar', 'Crear contenido y comunicar', 'Vivir los torneos desde dentro', 'Generar impacto social'];
+---
+<section class="match-section container" aria-labelledby="match-heading">
+  <div class="match-board">
+    <div class="match-copy">
+      <div class="eyebrow light">ENCUENTRA TU POSICIÓN · EXPERIENCIA INTERACTIVA</div>
+      <h2 id="match-heading">TU TALENTO<br/>TAMBIÉN <span class="gold">JUEGA.</span></h2>
+      <p>¿Qué disfrutas hacer? Elige tu interés y descubre una experiencia de voluntariado que conecta contigo.</p>
+      <fieldset class="match-options"><legend>Elige tu interés</legend>
+      {opportunities.map((op,i)=><label class="match-option"><input type="radio" name="match-interest" value={op.id} checked={i===0}/><span>{interests[i]}</span></label>)}
+      </fieldset>
+    </div>
+    <div class="match-results" aria-live="polite">
+      {opportunities.map((op,i)=><article class="match-result" data-match-result={op.id} hidden={i!==0}>
+        <div class="match-photo"><Photo filename={`imagenes/${op.image}`} alt={`Experiencia de ${op.category}`}/></div>
+        <div class="match-result-copy"><span class="eyebrow">TU POSICIÓN · {op.category.toUpperCase()}</span><h3>{op.title}</h3><p>{op.city} · {op.time}</p><button class="btn btn-primary" type="button" data-action="detail" data-id={op.id}>Descubre tu oportunidad →</button></div>
+      </article>)}
+      <p class="match-disclaimer">Recomendación por intereses · Actividades de demostración académica.</p>
+    </div>
+  </div>
+</section>
+<script>
+  document.querySelectorAll<HTMLInputElement>('input[name="match-interest"]').forEach(input=>{
+    input.addEventListener('change',()=>{
+      if(!input.checked)return;
+      document.querySelectorAll<HTMLElement>('[data-match-result]').forEach(card=>{card.hidden=card.dataset.matchResult!==input.value;});
+    });
+  });
+</script>
